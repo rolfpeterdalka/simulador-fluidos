@@ -1,0 +1,10 @@
+node_modules/
+target/
+dist/
+out/
+dist-electron/
+release/
+coverage/
+*.log
+# Gerado por npm run build:wasm
+packages/sim/wasm/

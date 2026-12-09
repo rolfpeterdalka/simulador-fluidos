@@ -1,0 +1,12 @@
+[package]
+name = "sf-solver"
+description = "Integrador de DAE implícitas (BDF de ordem variável), Newton com LU esparsa, eventos e estado inicial consistente (seção 18)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+faer.workspace = true
+
+[lints]
+workspace = true

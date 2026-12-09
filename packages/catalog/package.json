@@ -1,0 +1,15 @@
+{
+  "name": "@sf/catalog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Metadados das classes de componentes (gerados do Anexo A) e consultas sobre eles.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./context": "./src/context.ts"
+  },
+  "dependencies": {
+    "@sf/units": "*"
+  }
+}

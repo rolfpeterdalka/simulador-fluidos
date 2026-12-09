@@ -1,0 +1,107 @@
+{
+  "name": "@sf/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Aplicativo: interface React (seções 4 a 12) e empacotamento para desktop (D112).",
+  "productName": "Simulador de circuitos",
+  "author": "Simulador de circuitos",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build -c vite.electron.config.ts",
+    "electron": "electron .",
+    "electron:dev": "electron . --dev-url=http://localhost:5173",
+    "dist": "npm run build && electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "@fluentui/react-components": "^9.75.3",
+    "@fluentui/react-icons": "^2.0.347",
+    "@sf/catalog": "*",
+    "@sf/circuit": "*",
+    "@sf/document": "*",
+    "@sf/editor": "*",
+    "@sf/grafcet": "*",
+    "@sf/sim": "*",
+    "@sf/symbols": "*",
+    "@sf/units": "*",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "dockview-react": "^8.11.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.1"
+  },
+  "build": {
+    "appId": "org.simulador.circuitos",
+    "productName": "Simulador de circuitos",
+    "electronVersion": "45.6.1",
+    "electronDist": "../../node_modules/electron/dist",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true,
+      "enableCookieEncryption": true
+    },
+    "fileAssociations": [
+      {
+        "ext": "sfdp",
+        "name": "Projeto do simulador",
+        "description": "Projeto"
+      },
+      {
+        "ext": "sfdt",
+        "name": "Modelo de projeto do simulador",
+        "description": "Modelo de projeto"
+      },
+      {
+        "ext": "sfdc",
+        "name": "Página de circuito do simulador",
+        "description": "Página de circuito"
+      },
+      {
+        "ext": "sfdl",
+        "name": "Biblioteca de símbolos do simulador",
+        "description": "Biblioteca de símbolos"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "simulador-de-circuitos-${version}-instalador.${ext}",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Simulador de circuitos"
+    },
+    "electronLanguages": [
+      "pt-BR",
+      "en-US"
+    ],
+    "afterPack": "./electron/after-pack.cjs"
+  },
+  "dependencies": {
+    "node-opcua": "2.192.0"
+  }
+}

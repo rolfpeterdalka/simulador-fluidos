@@ -1,0 +1,10 @@
+{
+  "name": "@sf/grafcet",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "GRAFCET (12): expressões, compilação dos elementos desenhados e motor de evolução, sem dependências.",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

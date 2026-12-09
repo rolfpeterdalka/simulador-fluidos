@@ -1,0 +1,19 @@
+{
+  "comment": "Nomes próprios das classes cujo id no Anexo A está mascarado com '…' (o trecho mascarado não é reconstruído). Chave: id do catálogo; valor: um nome por variante, na ordem do Anexo A. Arquivos novos gravam estes nomes em object-ref; arquivos antigos continuam reconhecidos pelas partes visíveis do id.",
+  "ids": {
+    "Pneu.DirectionalValveNC.SolenoidValve_…": ["Pneu.DirectionalValveNC.SolenoidValve_TerminalPlate"],
+    "Pneu.….…_EP_L": ["Pneu.ValveTerminal.Plate_EP_L"],
+    "Pneu.….…_EP_R": ["Pneu.ValveTerminal.Plate_EP_R"],
+    "Pneu.….…_J": ["Pneu.ValveTerminal.Disk_J"],
+    "Pneu.….…_M": ["Pneu.ValveTerminal.Disk_M"],
+    "Pneu.ValveGroup.ControlBlock_…": ["Pneu.ValveGroup.ControlBlock_SafetyA", "Pneu.ValveGroup.ControlBlock_SafetyB"],
+    "Pneu.ValveGroup.…stepper": ["Pneu.ValveGroup.CompactSequencer_stepper"],
+    "Pneu.ValveGroup.…A_01": ["Pneu.ValveGroup.StepModuleA_01"],
+    "Pneu.ValveGroup.…A_FS4": ["Pneu.ValveGroup.StepModuleA_FS4"],
+    "Pneu.ValveGroup.…B_01": ["Pneu.ValveGroup.StepModuleB_01"],
+    "Pneu.ValveGroup.…B_FS4": ["Pneu.ValveGroup.StepModuleB_FS4"],
+    "ET.IO.…InAnalog": ["ET.IO.SimulatorInAnalog"],
+    "ET.IO.…OutAnalog": ["ET.IO.SimulatorOutAnalog"],
+    "ET.Switch.SafetyRelay_…": ["ET.Switch.SafetyRelay_Basic"]
+  }
+}

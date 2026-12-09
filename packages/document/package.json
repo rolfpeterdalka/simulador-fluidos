@@ -1,0 +1,19 @@
+{
+  "name": "@sf/document",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Modelo de documento (projeto, páginas, objetos), desfazer e refazer, leitura e gravação de arquivos (19).",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node/index.ts",
+    "./atomic": "./src/node/atomic.ts"
+  },
+  "dependencies": {
+    "@sf/catalog": "*",
+    "@sf/units": "*",
+    "fflate": "^0.8.3",
+    "immer": "^11.2.14",
+    "saxes": "^6.0.0"
+  }
+}

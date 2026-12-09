@@ -1,0 +1,17 @@
+{
+  "name": "@sf/symbols",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Símbolos das classes de componentes desenhados do zero (ISO 1219-1, IEC 60617, IEC 60848), camadas e animação (19.4, 20.4) e desenho em Canvas 2D.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "@sf/catalog": "*",
+    "@sf/sim": "*"
+  },
+  "dependencies": {
+    "@sf/grafcet": "*"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@sf/sim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ponte TypeScript para o núcleo de simulação em WebAssembly (descrição do circuito, comandos, amostras).",
+  "exports": {
+    ".": "./src/index.ts",
+    "./wasm/sf_core.wasm": "./wasm/sf_core.wasm"
+  }
+}

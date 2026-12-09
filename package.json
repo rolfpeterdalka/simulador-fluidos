@@ -1,0 +1,31 @@
+{
+  "name": "simulador-fluidos",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "tools/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:rust": "cargo test --workspace",
+    "lint:rust": "cargo fmt --all -- --check && cargo clippy --workspace --all-targets -- -D warnings",
+    "typecheck": "tsc -p tsconfig.json && tsc -p apps/desktop/tsconfig.json && tsc -p apps/desktop/electron/tsconfig.json",
+    "catalog": "node tools/extract-catalog/src/main.ts",
+    "build:wasm": "node tools/build-wasm/src/main.ts",
+    "check": "npm run typecheck && npm test && npm run lint:rust && npm run test:rust",
+    "dev": "npm run dev -w @sf/desktop",
+    "build:desktop": "npm run build -w @sf/desktop",
+    "dist:desktop": "npm run dist -w @sf/desktop",
+    "icon": "node tools/make-icon/src/main.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

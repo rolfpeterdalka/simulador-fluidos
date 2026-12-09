@@ -1,0 +1,12 @@
+[package]
+name = "sf-system"
+description = "Componentes, montagem do sistema global, iteração de eventos, saídas e execução (18.1 a 18.5)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+sf-solver.workspace = true
+
+[lints]
+workspace = true

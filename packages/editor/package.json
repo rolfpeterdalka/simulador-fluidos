@@ -1,0 +1,20 @@
+{
+  "name": "@sf/editor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Editor de páginas sem interface gráfica (seções 4 e 5): cena, vista, seleção, ferramentas do mouse, comandos de edição com desfazer e desenho em Canvas 2D.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@sf/catalog": "*",
+    "@sf/circuit": "*",
+    "@sf/document": "*",
+    "@sf/grafcet": "*",
+    "@sf/symbols": "*",
+    "@sf/units": "*",
+    "immer": "^11.2.14",
+    "fflate": "^0.8.3"
+  }
+}

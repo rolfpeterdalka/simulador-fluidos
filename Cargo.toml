@@ -1,0 +1,45 @@
+[workspace]
+resolver = "3"
+members = [
+    "core/solver",
+    "core/system",
+    "core/models",
+    "core/assembly",
+    "core/wasm",
+    "core/acceptance",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+faer = { version = "0.24.4", default-features = false, features = ["std", "sparse-linalg"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sf-solver = { path = "core/solver" }
+sf-system = { path = "core/system" }
+sf-models = { path = "core/models" }
+sf-assembly = { path = "core/assembly" }
+
+# Lints do clippy desligados de propósito: o código numérico indexa vários
+# vetores pelo mesmo índice, as estimativas de máquinas recebem os dados de
+# placa como argumentos e as opções de execução são validadas campo a campo.
+[workspace.lints.clippy]
+needless_range_loop = "allow"
+too_many_arguments = "allow"
+type_complexity = "allow"
+field_reassign_with_default = "allow"
+
+# Testes em modo dev ficam rápidos sem perder a depuração do código próprio.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

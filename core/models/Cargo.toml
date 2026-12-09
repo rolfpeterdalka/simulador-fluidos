@@ -1,0 +1,12 @@
+[package]
+name = "sf-models"
+description = "Modelos de componentes (resíduos locais, eventos, saídas) sobre o trait Model de sf-system."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+sf-system.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,7 @@
+{
+  "name": "@sf/make-icon",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Desenha o ícone do aplicativo (SVG para a página, ICO para o executável e o instalador)."
+}

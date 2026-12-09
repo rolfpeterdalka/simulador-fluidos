@@ -1,0 +1,3 @@
+# Largura das linhas do projeto: o código usa linhas longas de uma expressão só.
+max_width = 150
+use_small_heuristics = "Max"

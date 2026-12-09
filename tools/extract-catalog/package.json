@@ -1,0 +1,14 @@
+{
+  "name": "@sf/extract-catalog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lê o Anexo A e gera catalog/classes.json.",
+  "exports": {
+    ".": "./src/parse.ts"
+  },
+  "dependencies": {
+    "@sf/catalog": "*",
+    "@sf/units": "*"
+  }
+}

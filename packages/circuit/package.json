@@ -1,0 +1,16 @@
+{
+  "name": "@sf/circuit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Da página ao circuito (8.2): componentes com parâmetros em SI, ligações, terminações, linhas com modelo e potenciais de mesmo nome, na descrição JSON do núcleo.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@sf/catalog": "*",
+    "@sf/document": "*",
+    "@sf/sim": "*",
+    "@sf/units": "*"
+  }
+}

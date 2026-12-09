@@ -1,0 +1,10 @@
+{
+  "name": "@sf/units",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Unidades, conversões para SI e unidades de exibição (3.2, 4.9).",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}
