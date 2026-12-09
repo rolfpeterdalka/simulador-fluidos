@@ -9,6 +9,7 @@ import { type PageEditor, paintScene, type Point, type Rect, type ScreenSize, vi
 import { type PointerEvent as ReactPointerEvent, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { App } from '../app/app.ts';
 import { useStore } from '../app/store.ts';
+import { themedContext } from '../app/theme.ts';
 
 const useStyles = makeStyles({
   root: { position: 'relative', width: '100%', height: '100%', overflow: 'hidden', background: tokens.colorNeutralBackground3 },
@@ -44,6 +45,7 @@ function Overview({ app, editor }: { app: App; editor: PageEditor }) {
   const docs = app.documents;
   const state = useSyncExternalStore(editor.subscribe, () => editor.state);
   useStore(docs.views);
+  const theme = useStore(app.theme);
   const [box, setBox] = useState<ScreenSize>({ width: 0, height: 0 });
   /** Deslocamento entre o ponto agarrado e o centro da parte visível, ao arrastar o retângulo. */
   const grab = useRef<Point>({ x: 0, y: 0 });
@@ -82,8 +84,9 @@ function Overview({ app, editor }: { app: App; editor: PageEditor }) {
       const h = Math.round(box.height * dpr);
       if (canvas.width !== w) canvas.width = w;
       if (canvas.height !== h) canvas.height = h;
-      const g = canvas.getContext('2d');
-      if (!g) return;
+      const plain = canvas.getContext('2d');
+      if (!plain) return;
+      const g = themedContext(plain, theme);
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.clearRect(0, 0, w, h);
       const k = map.k * dpr;
@@ -94,7 +97,7 @@ function Overview({ app, editor }: { app: App; editor: PageEditor }) {
       g.lineWidth = dpr / k;
       g.strokeStyle = '#8a8a8a';
       g.strokeRect(sheet.x, sheet.y, sheet.w, sheet.h);
-      paintScene(g, state.scene, getComputedStyle(canvas).color, k);
+      paintScene(g, state.scene, '#000000', k);
       g.fillStyle = 'rgba(0, 120, 212, 0.12)';
       g.fillRect(visible.x, visible.y, visible.w, visible.h);
       g.lineWidth = (1.5 * dpr) / k;
@@ -102,7 +105,7 @@ function Overview({ app, editor }: { app: App; editor: PageEditor }) {
       g.strokeRect(visible.x, visible.y, visible.w, visible.h);
     });
     return () => cancelAnimationFrame(frame);
-  }, [map, box, state, visible.x, visible.y, visible.w, visible.h]);
+  }, [map, box, state, visible.x, visible.y, visible.w, visible.h, theme]);
 
   /** Ponto da página sob o mouse. */
   const at = (e: ReactPointerEvent<HTMLCanvasElement>): Point | undefined => {

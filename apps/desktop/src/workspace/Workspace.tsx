@@ -7,7 +7,7 @@
  */
 import { Button, makeStyles, tokens, Tooltip } from '@fluentui/react-components';
 import { PinOffRegular, PinRegular, WindowArrowUpRegular, WindowNewRegular } from '@fluentui/react-icons';
-import { DockviewDefaultTab, DockviewReact, type IDockviewHeaderActionsProps, type IDockviewPanelHeaderProps, type IDockviewPanelProps, themeLight } from 'dockview-react';
+import { DockviewDefaultTab, DockviewReact, type IDockviewHeaderActionsProps, type IDockviewPanelHeaderProps, type IDockviewPanelProps, themeDark, themeLight } from 'dockview-react';
 import 'dockview-react/dist/styles/dockview.css';
 import { createContext, type ReactNode, useContext, useMemo, useRef, useState } from 'react';
 import type { App } from '../app/app.ts';
@@ -170,12 +170,13 @@ const PANELS = { library: Library, project: Project, overview: Overview, [PAGE_P
 export function Workspace({ app }: { app: App }) {
   const styles = useStyles();
   const components = useMemo(() => PANELS, []);
+  const theme = useStore(app.theme);
   return (
     <AppContext.Provider value={app}>
       <div className={styles.root}>
         <AutoHideBar app={app} side="left" />
         <div className={styles.dock} style={{ order: 1 }}>
-          <DockviewReact theme={themeLight} components={components} defaultTabComponent={Tab} rightHeaderActionsComponent={SideActions} watermarkComponent={Watermark} onReady={(e) => app.workspace.attach(e.api)} />
+          <DockviewReact theme={theme === 'dark' ? themeDark : themeLight} components={components} defaultTabComponent={Tab} rightHeaderActionsComponent={SideActions} watermarkComponent={Watermark} onReady={(e) => app.workspace.attach(e.api)} />
         </div>
         <AutoHideBar app={app} side="right" />
       </div>

@@ -17,7 +17,8 @@ import { ProjectUndo } from '../project/undo.ts';
 import { ScopeController } from '../scope/scopes.ts';
 import { type InternalSettings, SettingsController } from '../settings/settings.ts';
 import { layersOf, type LayerSettings } from '../settings/layers.ts';
-import { gridUnits } from '../settings/appearance.ts';
+import { gridUnits, themeChoice } from '../settings/appearance.ts';
+import { type Theme, themeStore } from './theme.ts';
 import { folderMap } from '../settings/folders.ts';
 import { setWidthUnit } from '../dialogs/graphic/stroke-options.ts';
 import { desktopApi } from '../desktop/api.ts';
@@ -53,6 +54,11 @@ export class App {
   /** Opções do usuário (4.8). */
   readonly settings = new SettingsController();
   readonly display = new Store<DisplayState>(this.settings.value.internal);
+  /** Tema em vigor (D165): o das opções ou, em "O do sistema", o do sistema. */
+  readonly theme: Store<Theme> = themeStore(
+    () => themeChoice(this.settings.value.appearance),
+    (f) => this.settings.state.subscribe(f),
+  );
   readonly core = new CoreClient();
   readonly documents = new DocumentsController();
   readonly workspace = new WorkspaceController(this.documents);
@@ -141,7 +147,7 @@ export class App {
   #signature = '';
 
   constructor() {
-    for (const s of [this.ui, this.display, this.clipboard, this.libraries.state, this.core.state, this.workspace.visible, this.workspace.titles, this.stroke, this.simulation.revision, this.failures.choices, this.project.state, this.files.loose, this.documents.windows, this.settings.state, this.profiles.active, this.profiles.configMode, this.profiles.showAll, this.technologies, this.io.status, this.opc.status, this.mouse3d.device]) s.subscribe(() => this.#bump());
+    for (const s of [this.ui, this.display, this.clipboard, this.libraries.state, this.core.state, this.workspace.visible, this.workspace.titles, this.stroke, this.simulation.revision, this.failures.choices, this.project.state, this.files.loose, this.documents.windows, this.settings.state, this.profiles.active, this.profiles.configMode, this.profiles.showAll, this.technologies, this.io.status, this.opc.status, this.mouse3d.device, this.theme]) s.subscribe(() => this.#bump());
     // Atalhos do perfil (4.2) e opções gravadas com ele (7.2).
     this.commands.setOverrides(this.profiles.value.categories.ribbon.saved ? this.profiles.value.shortcuts : {});
     let profileId = this.profiles.value.id;

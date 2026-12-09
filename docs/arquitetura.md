@@ -154,6 +154,7 @@ A fábrica da classe (em `core/assembly/src/classes/<domínio>.rs`) devolve uma 
 | Mudar o servidor ou o cliente OPC UA | `apps/desktop/electron/opcua.ts` (node-opcua, processo principal), `electron/opcua-ipc.ts` (mensagens), `apps/desktop/src/opc/` (variáveis, ligações `@opc`, `watchOpc`); descrição em `docs/opc-ua.md` |
 | Mudar quais variáveis o servidor OPC UA publica ou os identificadores | `serverVariables` em `apps/desktop/src/opc/variables.ts`; testes em `apps/desktop/test/opc-bridge.test.ts` e `opcua.test.ts` |
 | Testar o laço real da simulação (worker e núcleo) sem navegador | `useInProcessWorker()` de `apps/desktop/test/in-process-worker.ts`; exemplos em `sim-loop.test.ts` e `performance.test.ts` |
+| Mudar o tema claro/escuro ou as cores do desenho no escuro | `apps/desktop/src/app/theme.ts` (`app.theme`, `themedContext`, `darkCss`); a escolha fica em `appearance.theme`; testes em `apps/desktop/test/theme.test.ts` |
 | Conferir o desempenho (21.16) | `apps/desktop/test/performance.test.ts`; os números aparecem com `npx vitest run apps/desktop/test/performance.test.ts --silent=false` |
 | Acrescentar uma tecnologia ativa ou opção de partida | `ACTIVE_TECHS`, `launchFromArgs` e `launchFromQuery` em `apps/desktop/src/app/edition.ts`; as flags aceitas no `sf:launch-args` de `apps/desktop/electron/main.ts` |
 | Escrever a descrição de uma família de componentes | `FAMILIES` em `apps/desktop/src/didactic/descriptions.ts` |

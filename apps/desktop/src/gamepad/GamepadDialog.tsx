@@ -64,23 +64,23 @@ function RangePlot({ binding, field, position }: { binding: GamepadBinding; fiel
   const now = position === undefined ? undefined : { x: X(Math.max(-1, Math.min(1, position))), y: Y(axisToValue(position, binding)) };
   return (
     <svg className={styles.plot} width={W} height={H} role="img" aria-label="Reta da faixa: posição do eixo e valor">
-      <rect x={X(-d)} y={pad} width={X(d) - X(-d)} height={H - 2 * pad} fill="#e6e6e6" />
-      <line x1={X(-1)} y1={H - pad} x2={X(1)} y2={H - pad} stroke="#999" />
-      <line x1={X(0)} y1={pad} x2={X(0)} y2={H - pad} stroke="#bbb" strokeDasharray="3 3" />
-      <polyline points={points} fill="none" stroke="#0063b1" strokeWidth={2} />
-      <text x={pad} y={H - 2} fontSize={10} fill="#555">
+      <rect x={X(-d)} y={pad} width={X(d) - X(-d)} height={H - 2 * pad} fill={tokens.colorNeutralBackground3} />
+      <line x1={X(-1)} y1={H - pad} x2={X(1)} y2={H - pad} stroke={tokens.colorNeutralStroke1} />
+      <line x1={X(0)} y1={pad} x2={X(0)} y2={H - pad} stroke={tokens.colorNeutralStroke2} strokeDasharray="3 3" />
+      <polyline points={points} fill="none" stroke={tokens.colorBrandForeground1} strokeWidth={2} />
+      <text x={pad} y={H - 2} fontSize={10} fill={tokens.colorNeutralForeground3}>
         −1
       </text>
-      <text x={W - pad} y={H - 2} fontSize={10} fill="#555" textAnchor="end">
+      <text x={W - pad} y={H - 2} fontSize={10} fill={tokens.colorNeutralForeground3} textAnchor="end">
         1
       </text>
-      <text x={pad + 2} y={pad - 3} fontSize={10} fill="#555">
+      <text x={pad + 2} y={pad - 3} fontSize={10} fill={tokens.colorNeutralForeground3}>
         {shown(hi)}
       </text>
-      <text x={pad + 2} y={H - pad - 3} fontSize={10} fill="#555">
+      <text x={pad + 2} y={H - pad - 3} fontSize={10} fill={tokens.colorNeutralForeground3}>
         {shown(lo)}
       </text>
-      {now && <circle cx={now.x} cy={now.y} r={4} fill="#d13438" />}
+      {now && <circle cx={now.x} cy={now.y} r={4} fill={tokens.colorPaletteRedForeground1} />}
     </svg>
   );
 }

@@ -8,7 +8,7 @@
  * posição e tamanho da janela lembrados.
  * Desenvolvimento: `--dev-url=http://localhost:5173` usa o servidor do Vite.
  */
-import { app, BrowserWindow, dialog, ipcMain, type IpcMainEvent, type IpcMainInvokeEvent, Menu, protocol, screen, session, shell } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, type IpcMainEvent, type IpcMainInvokeEvent, Menu, nativeTheme, protocol, screen, session, shell } from 'electron';
 import { randomUUID } from 'node:crypto';
 import { existsSync, statSync } from 'node:fs';
 import { mkdir, readdir, readFile, rename, stat, unlink, writeFile } from 'node:fs/promises';
@@ -122,7 +122,8 @@ async function createWindow(): Promise<void> {
     minWidth: 800,
     minHeight: 560,
     show: false,
-    backgroundColor: '#ffffff',
+    // Fundo antes da interface carregar: o do tema do sistema (D165).
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#292929' : '#ffffff',
     title: 'Simulador de circuitos',
     webPreferences: { preload: join(app.getAppPath(), 'dist-electron', 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false },
   });

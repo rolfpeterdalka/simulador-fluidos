@@ -1,8 +1,9 @@
-import { FluentProvider, webLightTheme } from '@fluentui/react-components';
+import { FluentProvider, webDarkTheme, webLightTheme } from '@fluentui/react-components';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App.tsx';
-import { createApp } from './app/app.ts';
+import { type App as AppModel, createApp } from './app/app.ts';
+import { useStore } from './app/store.ts';
 import './app/global.css';
 import { desktopApi } from './desktop/api.ts';
 import { autostartProfiles } from './profile/actions.ts';
@@ -31,10 +32,18 @@ if (desktop) {
   });
 }
 
-createRoot(document.getElementById('root') as HTMLElement).render(
-  <StrictMode>
-    <FluentProvider theme={webLightTheme} style={{ height: '100%' }}>
+/** Tema claro ou escuro da interface (D165). */
+function Themed({ app }: { app: AppModel }) {
+  const theme = useStore(app.theme);
+  return (
+    <FluentProvider theme={theme === 'dark' ? webDarkTheme : webLightTheme} style={{ height: '100%' }}>
       <App app={app} />
     </FluentProvider>
+  );
+}
+
+createRoot(document.getElementById('root') as HTMLElement).render(
+  <StrictMode>
+    <Themed app={app} />
   </StrictMode>,
 );

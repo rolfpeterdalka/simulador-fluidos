@@ -27,5 +27,6 @@ O instalador não é assinado (D164). Ao abri-lo, o Windows pode mostrar o aviso
 
 ## Documentação
 
+- `docs/instalacao.md`: como instalar o programa no computador (para quem vai usar).
 - `docs/arquitetura.md`: camadas, como escrever um componente, onde mudar o quê.
 - `docs/decisoes.md`: decisões tomadas, com referência às seções da especificação.

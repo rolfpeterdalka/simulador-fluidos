@@ -1,7 +1,7 @@
 /** Páginas Aparência e Aparência do projeto das opções (4.8). */
 import { Checkbox, Field, Input, Radio, RadioGroup, Select } from '@fluentui/react-components';
 import { useState } from 'react';
-import { type AppearanceSettings, FONT_CHOICES } from '../../settings/appearance.ts';
+import { type AppearanceSettings, FONT_CHOICES, type ThemeChoice, themeChoice } from '../../settings/appearance.ts';
 import type { ProjectAppearance } from '../../settings/project-appearance.ts';
 import { WIDTH_OPTIONS, widthLabel } from '../graphic/stroke-options.ts';
 
@@ -28,6 +28,13 @@ export function AppearancePage({ value: a, onChange, preview, onPreview }: { val
   const [grid, setGrid] = useState(() => decimal(a.gridWidth));
   return (
     <div style={col}>
+      <Field label="Tema">
+        <RadioGroup layout="horizontal" value={themeChoice(a)} onChange={(_, d) => onChange({ theme: d.value as ThemeChoice })}>
+          <Radio value="system" label="O do sistema" />
+          <Radio value="light" label="Claro" />
+          <Radio value="dark" label="Escuro" />
+        </RadioGroup>
+      </Field>
       <div style={row}>
         <Field label="Fonte padrão">
           <FontSelect value={a.font} onChange={(font) => onChange({ font })} />

@@ -12,6 +12,7 @@ import { paint } from '@sf/editor';
 import { type DragEvent, type KeyboardEvent, type MouseEvent, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { App } from '../app/app.ts';
 import { useStore } from '../app/store.ts';
+import { themedContext } from '../app/theme.ts';
 import { labelOf } from './controller.ts';
 
 const useStyles = makeStyles({
@@ -294,10 +295,12 @@ function Preview({ app, page }: { app: App; page: TreePage }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const editor = app.project.editorOf(page);
   const state = useSyncExternalStore(editor.subscribe, () => editor.state);
+  const theme = useStore(app.theme);
   useEffect(() => {
     const c = canvas.current;
-    const g = c?.getContext('2d');
-    if (!c || !g) return;
+    const plain = c?.getContext('2d');
+    if (!c || !plain) return;
+    const g = themedContext(plain, theme);
     const dpr = window.devicePixelRatio || 1;
     const size = { width: c.clientWidth, height: c.clientHeight };
     c.width = Math.max(1, Math.round(size.width * dpr));
@@ -306,6 +309,6 @@ function Preview({ app, page }: { app: App; page: TreePage }) {
     const zoom = Math.min((size.width - 12) / Math.max(sheet.w, 1), (size.height - 12) / Math.max(sheet.h, 1));
     const view = { zoom, x: sheet.x + sheet.w / 2 - size.width / 2 / zoom, y: sheet.y + sheet.h / 2 - size.height / 2 / zoom };
     paint(g, { ...state, view, size, selection: new Set(), overlay: {} }, { dpr, connectorLabels: 'none', designations: false });
-  }, [state]);
+  }, [state, theme]);
   return <canvas ref={canvas} className={styles.preview} aria-label="Pré-visualização da página" />;
 }

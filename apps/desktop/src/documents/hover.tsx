@@ -81,7 +81,7 @@ const useStyles = makeStyles({
     lineHeight: 1.35,
   },
   title: { fontWeight: tokens.fontWeightSemibold },
-  warning: { color: '#b35c00' },
+  warning: { color: tokens.colorPaletteDarkOrangeForeground1 },
 });
 
 export function HoverTip({ tip }: { tip: Tip }) {

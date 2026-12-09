@@ -127,7 +127,7 @@ export function LibraryPanel({ app }: { app: App }) {
         aria-checked={on}
         aria-label={on ? 'Visível no perfil' : 'Oculto no perfil'}
         title={on ? 'Visível no perfil: clique para ocultar' : 'Oculto no perfil: clique para mostrar'}
-        style={{ cursor: 'pointer', color: on ? '#107c10' : '#c50f1f', display: 'inline-flex', marginRight: 4 }}
+        style={{ cursor: 'pointer', color: on ? tokens.colorPaletteGreenForeground1 : tokens.colorPaletteRedForeground1, display: 'inline-flex', marginRight: 4 }}
         onClick={(e) => {
           e.stopPropagation();
           flipVisible(key, classId);

@@ -55,6 +55,7 @@ import {
 import type { App } from "../app/app.ts";
 import { DRAWING_AREA } from "../app/shortcuts.ts";
 import { Store, useStore } from "../app/store.ts";
+import { themedContext } from "../app/theme.ts";
 import {
   type FaultState,
   failureChoices,
@@ -199,6 +200,7 @@ export function PageView({
   } = useStore(app.display);
   const edge = edgeThickness(rulers, divisions);
   const session = useStore(app.simulation.sessions, (m) => m.get(editor));
+  const theme = useStore(app.theme);
   const {
     lineColors,
     grafcetColors,
@@ -340,7 +342,8 @@ export function PageView({
       const h = Math.round(size.height * dpr);
       if (canvas.width !== w) canvas.width = w;
       if (canvas.height !== h) canvas.height = h;
-      const g = canvas.getContext("2d");
+      const plain = canvas.getContext("2d");
+      const g = plain && themedContext(plain, theme);
       // Esteira (8.7): as fases andam com o relógio só com a simulação em execução.
       const belt = flowAnimation && session ? session.belt(editor) : undefined;
       belt?.tick(
@@ -408,6 +411,7 @@ export function PageView({
     referenceArrows,
     pathNumbers,
     warnings,
+    theme,
   ]);
 
   // Marcas de resultado com duração: somem sozinhas (11.3).
@@ -496,6 +500,7 @@ export function PageView({
           rulers={rulers}
           showDivisions={divisions}
           expert={expert}
+          theme={theme}
         />
       )}
       <div

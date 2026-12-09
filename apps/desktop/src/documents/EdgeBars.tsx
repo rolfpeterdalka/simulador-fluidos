@@ -18,6 +18,7 @@ import {
   pageDivisions,
 } from "@sf/document";
 import type { PageEditor, Point, Rect, ScreenSize, View } from "@sf/editor";
+import { darkCss, type Theme, themedContext } from "../app/theme.ts";
 import {
   type PointerEvent as ReactPointerEvent,
   useEffect,
@@ -44,6 +45,8 @@ const COLORS = {
   text: "#3b3b3b",
   mark: "#0f6cbd",
 };
+/** Uma cor das barras fora do canvas, no tema em vigor (D165). */
+const tone = (c: string, theme: Theme) => (theme === "dark" ? darkCss(c) : c);
 
 /** Passo das marcas, em mm: as maiores (com número) a pelo menos `minPx` uma da outra, as menores a pelo menos 5 px. */
 export function rulerStep(
@@ -153,6 +156,7 @@ interface BarProps {
   adjust: ((d: Omit<Drag, "stops">) => void) | undefined;
   dragging: boolean;
   onMove: (along: number) => void;
+  theme: Theme;
 }
 
 function Bar({
@@ -167,6 +171,7 @@ function Bar({
   adjust,
   dragging,
   onMove,
+  theme,
 }: BarProps) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [hover, setHover] = useState<number>();
@@ -185,8 +190,9 @@ function Bar({
       const ch = Math.round(h * dpr);
       if (canvas.width !== cw) canvas.width = cw;
       if (canvas.height !== ch) canvas.height = ch;
-      const g = canvas.getContext("2d");
-      if (!g) return;
+      const plain = canvas.getContext("2d");
+      if (!plain) return;
+      const g = themedContext(plain, theme);
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, w, h);
       // Desenho num sistema "ao longo" × "através"; na vertical, os eixos trocam.
@@ -293,7 +299,7 @@ function Bar({
         width: "100%",
         height: "100%",
         display: "block",
-        background: COLORS.bar,
+        background: tone(COLORS.bar, theme),
         cursor: dragging ? (cursor === "grab" ? "grabbing" : cursor) : cursor,
       }}
       onPointerMove={(e) => {
@@ -341,6 +347,7 @@ export interface EdgeBarsProps {
   showDivisions: boolean;
   /** Modo especialista: ajuste das divisões da página com o mouse. */
   expert: boolean;
+  theme: Theme;
 }
 
 /** Os três pedaços da grade da janela: o canto, a barra de cima e a da esquerda. */
@@ -354,6 +361,7 @@ export function EdgeBars({
   rulers,
   showDivisions,
   expert,
+  theme,
 }: EdgeBarsProps) {
   const [drag, setDrag] = useState<Drag>();
   const own = editor.state.frame?.layout?.divisions ?? {};
@@ -411,16 +419,16 @@ export function EdgeBars({
     };
   }, [drag, editor]);
 
-  const common = { ruler: rulers, dragging: drag !== undefined };
+  const common = { ruler: rulers, dragging: drag !== undefined, theme };
   return (
     <>
       <div
         aria-hidden
         style={{
           gridArea: "1 / 1",
-          background: COLORS.bar,
-          borderRight: `1px solid ${COLORS.line}`,
-          borderBottom: `1px solid ${COLORS.line}`,
+          background: tone(COLORS.bar, theme),
+          borderRight: `1px solid ${tone(COLORS.line, theme)}`,
+          borderBottom: `1px solid ${tone(COLORS.line, theme)}`,
           boxSizing: "border-box",
         }}
       />
