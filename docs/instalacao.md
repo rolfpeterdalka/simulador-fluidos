@@ -78,7 +78,11 @@ Os circuitos que você salvou não são apagados. As suas opções ficam guardad
 
 ## E no navegador?
 
-O mesmo programa também funciona dentro do navegador, sem instalar nada, se alguém o publicar numa página da internet. Por enquanto, essa página ainda não existe.
+O mesmo programa também funciona dentro do navegador, sem instalar nada:
+
+**https://rolfpeterdalka.github.io/simulador-fluidos/**
+
+A página baixa o programa ao abrir (poucos megabytes) e depois roda no próprio computador: enquanto ela estiver aberta, a simulação não depende da internet.
 
 No navegador, algumas coisas funcionam diferente:
 

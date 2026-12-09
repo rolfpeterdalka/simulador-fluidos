@@ -1,0 +1,59 @@
+# Publica a versão de navegador no GitHub Pages a cada envio para main (D166).
+name: Publicar versão de navegador
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    env:
+      # O Electron não é usado na versão de navegador.
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Rust para WebAssembly
+        run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+
+      - name: Dependências
+        run: npm ci
+
+      - name: Núcleo de simulação (WebAssembly)
+        run: npm run build:wasm
+
+      - name: Interface no subcaminho do Pages
+        working-directory: apps/desktop
+        run: npx vite build --base=/${{ github.event.repository.name }}/ --outDir dist-web
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: apps/desktop/dist-web
+
+  publicar:
+    needs: montar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
