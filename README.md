@@ -23,7 +23,7 @@ npm run dev           # a interface no navegador, em http://localhost:5173
 npm run dist:desktop  # instalador do Windows em apps/desktop/release
 ```
 
-O instalador não é assinado (D164). Ao abri-lo, o Windows pode mostrar o aviso de aplicativo não reconhecido. Para instalar, clique em "Mais informações" e depois em "Executar assim mesmo".
+Instalador pronto para baixar: https://github.com/rolfpeterdalka/simulador-fluidos/releases/latest. O instalador não é assinado (D164). Ao abri-lo, o Windows pode mostrar o aviso de aplicativo não reconhecido. Para instalar, clique em "Mais informações" e depois em "Executar assim mesmo".
 
 Versão de navegador: https://rolfpeterdalka.github.io/simulador-fluidos/ (publicada a cada envio para `main`).
 

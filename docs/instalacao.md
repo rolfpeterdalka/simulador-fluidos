@@ -6,13 +6,19 @@ Este guia é para quem vai usar o programa no próprio computador. Não precisa 
 
 - Um computador com **Windows 10 ou 11, de 64 bits**.
 - Cerca de **400 MB** livres no disco.
-- O arquivo do instalador: `simulador-de-circuitos-0.1.0-instalador.exe` (cerca de 115 MB). Quem distribui o programa entrega esse arquivo por um link, por um pen drive ou pela página de versões do repositório. O número no nome (0.1.0) muda a cada versão.
+- O arquivo do instalador: `simulador-de-circuitos-0.1.0-instalador.exe` (cerca de 115 MB). Ele fica na página de versões do projeto (passo 1); também pode ser entregue por um pen drive. O número no nome (0.1.0) muda a cada versão.
 
 Não é preciso ser administrador do computador, a menos que você escolha instalar para todos os usuários (passo 4).
 
 ## Passo a passo
 
 ### 1. Baixe o instalador
+
+Abra a página da versão mais recente:
+
+**https://github.com/rolfpeterdalka/simulador-fluidos/releases/latest**
+
+Em **Assets**, clique em `simulador-de-circuitos-…-instalador.exe`. Os outros itens da lista (o código-fonte) não são necessários.
 
 Se o navegador avisar que o arquivo "não é baixado com frequência" ou que "pode ser perigoso", abra o menu do aviso (os três pontinhos ao lado do arquivo) e escolha **Manter**. Pode aparecer ainda **Mostrar mais** e, em seguida, **Manter assim mesmo**.
 
