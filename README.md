@@ -23,6 +23,8 @@ npm run dev           # a interface no navegador, em http://localhost:5173
 npm run dist:desktop  # instalador do Windows em apps/desktop/release
 ```
 
+O instalador não é assinado (D164). Ao abri-lo, o Windows pode mostrar o aviso de aplicativo não reconhecido. Para instalar, clique em "Mais informações" e depois em "Executar assim mesmo".
+
 ## Documentação
 
 - `docs/arquitetura.md`: camadas, como escrever um componente, onde mudar o quê.
