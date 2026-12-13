@@ -1,6 +1,6 @@
 {
   "name": "@sf/desktop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Aplicativo: interface React (seções 4 a 12) e empacotamento para desktop (D112).",

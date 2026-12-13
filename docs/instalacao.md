@@ -6,7 +6,7 @@ Este guia é para quem vai usar o programa no próprio computador. Não precisa 
 
 - Um computador com **Windows 10 ou 11, de 64 bits**.
 - Cerca de **400 MB** livres no disco.
-- O arquivo do instalador: `simulador-de-circuitos-0.1.0-instalador.exe` (cerca de 115 MB). Ele fica na página de versões do projeto (passo 1); também pode ser entregue por um pen drive. O número no nome (0.1.0) muda a cada versão.
+- O arquivo do instalador: `simulador-de-circuitos-0.1.1-instalador.exe` (cerca de 115 MB). Ele fica na página de versões do projeto (passo 1); também pode ser entregue por um pen drive. O número no nome (0.1.1) muda a cada versão.
 
 Não é preciso ser administrador do computador, a menos que você escolha instalar para todos os usuários (passo 4).
 
