@@ -336,6 +336,19 @@ describe('da página ao circuito (8.2)', () => {
   });
 });
 
+describe('configuração de editor ausente (5.7)', () => {
+  it('a válvula sem configuração gravada recebe a padrão; a gravada prevalece', () => {
+    const p = page((d) => {
+      d.objects.push(component('Pneu.DirectionalValve.FivePins', 'O1'));
+      d.objects.push(component('Pneu.DirectionalValve.FivePins', 'O2', (c) => setParam(c, 'editor-config', JSON.stringify(VALVE_CONFIG))));
+    });
+    const fallback = { boxes: [[['C1', 'C2']], [['C1', 'C3']]] };
+    const { desc } = translate([{ page: p }], { defaultConfig: (cls) => (cls.includes('DirectionalValve') ? fallback : undefined) });
+    expect(desc.components.find((c) => c.id === 'O1')?.config).toEqual(fallback);
+    expect(desc.components.find((c) => c.id === 'O2')?.config).toEqual(VALVE_CONFIG);
+  });
+});
+
 describe('falhas da configuração ativa (11.1, 11.3)', () => {
   const failure = (ident: string, failureCase: number, consts: { ident: string; value: string; unit?: string }[] = []): ComponentFailure => ({
     ident,

@@ -49,6 +49,11 @@ export interface TranslateOptions {
    * ficam no modelo 0, a não ser que tenham falha configurada (11.1).
    */
   idealLines?: (page: number) => boolean;
+  /**
+   * Configuração de editor (5.7) para o componente que não tem a sua gravada:
+   * a mesma que o símbolo desenha (a válvula configurável recém-inserida).
+   */
+  defaultConfig?: (classId: string) => unknown;
 }
 
 /** Classes de linha com o modelo ideal 0 (14.9, 15.10). */
@@ -221,7 +226,8 @@ export function translate(inputs: readonly PageInput[], opts: TranslateOptions =
       }
       if (Object.keys(v.params).length) c.params = v.params;
       if (Object.keys(v.options).length) c.options = v.options;
-      if (v.config !== undefined) c.config = v.config;
+      const config = v.config ?? opts.defaultConfig?.(o.objectRef as string);
+      if (config !== undefined) c.config = config;
       components.push(c);
       corrections.push(...v.corrections);
       invalid.push(...v.invalid);

@@ -13,7 +13,7 @@
  */
 import { translate, type Translation } from '@sf/circuit';
 import { environmentProperties, fluidProperties, type PageProperties, simulationProperties } from '@sf/document';
-import { type CheckCode, type ComponentItem, type DiagramData, type PageEditor, parameterFields, parseField, plcOf, rulerAttachments, siToShown, writeParameter } from '@sf/editor';
+import { type CheckCode, type ComponentItem, type DiagramData, type PageEditor, parameterFields, parseField, plcOf, rulerAttachments, siToShown, valveEditor, writeParameter } from '@sf/editor';
 import { Store } from '../app/store.ts';
 import type { DialogRequest } from '../dialogs/dialogs.ts';
 import type { FailureController } from '../failures/controller.ts';
@@ -129,6 +129,7 @@ export class SimulationController {
             const item = pages[i]?.state.scene.byIdent.get(connect);
             return item?.kind === 'line' ? item.type : undefined;
           },
+          defaultConfig: (cls) => (valveEditor.isConfigurableValve(cls) ? valveEditor.readValve(cls, undefined) : undefined),
           idealLines: (i) => simulationProperties(props[i] as PageProperties).idealLines,
           options: {
             atmosphericPressure: env.atmosphericPressure,
