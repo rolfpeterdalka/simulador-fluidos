@@ -56,10 +56,37 @@ export function readFunctionDiagram(o: { userData?: readonly { name: string; val
   const v = o.userData?.find((a) => a.name === FUNCTION_DIAGRAM_KEY)?.value;
   if (!v) return undefined;
   try {
-    return JSON.parse(v) as FunctionDiagram;
+    return normalizeFunctionDiagram(JSON.parse(v));
   } catch {
     return undefined;
   }
+}
+
+const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
+const clampInt = (x: unknown, lo: number, hi: number, d: number): number => (typeof x === 'number' && Number.isFinite(x) ? Math.max(lo, Math.min(hi, Math.round(x))) : d);
+const strings = (x: unknown): string[] => (Array.isArray(x) ? x.map((t) => (typeof t === 'string' ? t : '')) : []);
+
+/** Modelo lido de um arquivo, com cada campo conferido e nos limites do editor (D169). */
+export function normalizeFunctionDiagram(x: unknown): FunctionDiagram | undefined {
+  if (!isObj(x)) return undefined;
+  const d = newFunctionDiagram();
+  const steps = clampInt(x.steps, 1, 60, d.steps);
+  return {
+    textCols: Array.isArray(x.textCols) ? x.textCols.slice(0, 8).map((w) => clampInt(w, 4, 2000, 60)) : d.textCols,
+    steps,
+    stepWidth: clampInt(x.stepWidth, 4, 2000, d.stepWidth),
+    rowHeight: clampInt(x.rowHeight, 4, 2000, d.rowHeight),
+    gridColor: typeof x.gridColor === 'string' ? x.gridColor : d.gridColor,
+    rows: (Array.isArray(x.rows) ? x.rows.filter(isObj) : []).slice(0, 200).map((r) => {
+      const states = clampInt(r.states, 2, 6, 2);
+      return {
+        texts: strings(r.texts),
+        states,
+        ...(Array.isArray(r.stateNames) ? { stateNames: strings(r.stateNames) } : {}),
+        points: (Array.isArray(r.points) ? r.points.filter(isObj) : []).map((p) => ({ step: clampInt(p.step, 0, steps, 0), level: clampInt(p.level, 0, states - 1, 0) })),
+      };
+    }),
+  };
 }
 
 /** Margem acima e abaixo da faixa de cada linha, em unidades. */

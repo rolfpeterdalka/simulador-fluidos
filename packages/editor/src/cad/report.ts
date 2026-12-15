@@ -79,10 +79,48 @@ export function readReport(o: { userData?: readonly { name: string; value: strin
   const v = o.userData?.find((a) => a.name === REPORT_KEY)?.value;
   if (!v) return undefined;
   try {
-    return JSON.parse(v) as ReportModel;
+    return normalizeReport(JSON.parse(v));
   } catch {
     return undefined;
   }
+}
+
+const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
+const str = (x: unknown, d = ''): string => (typeof x === 'string' ? x : d);
+const finite = (x: unknown, d: number): number => (typeof x === 'number' && Number.isFinite(x) ? x : d);
+const oneOf = <T extends string>(x: unknown, all: readonly T[], d: T): T => (all.includes(x as T) ? (x as T) : d);
+const list = <T>(x: unknown, f: (e: Record<string, unknown>) => T): T[] => (Array.isArray(x) ? x.filter(isObj).map(f) : []);
+const OPS: readonly ReportOp[] = ['=', '<>', '{}', '!{}', '[*]', '[!*]', '>', '>=', '<', '<='];
+const FNS: readonly ReportFn[] = ['group', 'list', 'sum', 'min', 'max', 'count'];
+const CLASSES: readonly ReportClass[] = ['components', 'connectors', 'lines', 'terminals', 'strips', 'cables', 'wires', 'pages'];
+
+/** Modelo lido de um arquivo, com cada campo conferido: um relatório gravado com forma errada não derruba a atualização das referências (D169). */
+export function normalizeReport(x: unknown): ReportModel | undefined {
+  if (!isObj(x)) return undefined;
+  return {
+    name: str(x.name),
+    scope: oneOf(x.scope, ['page', 'project', 'pages'], 'project'),
+    ...(Array.isArray(x.pages) ? { pages: x.pages.filter((p): p is string => typeof p === 'string') } : {}),
+    objects: oneOf(x.objects, CLASSES, 'components'),
+    filters: list(x.filters, (e) => ({
+      prop: str(e.prop),
+      op1: oneOf(e.op1, OPS, '='),
+      v1: str(e.v1),
+      ...(e.op2 !== undefined ? { op2: oneOf(e.op2, OPS, '=') } : {}),
+      ...(e.v2 !== undefined ? { v2: str(e.v2) } : {}),
+      method: oneOf(e.method, ['text', 'natural', 'number'], 'text'),
+      ...(e.quick === true ? { quick: true } : {}),
+      ...(e.lockOps === true ? { lockOps: true } : {}),
+      ...(typeof e.name === 'string' ? { name: e.name } : {}),
+    })),
+    logic: str(x.logic, 'all'),
+    columns: list(x.columns, (e) => ({ title: str(e.title), content: str(e.content), width: finite(e.width, 20), ...(e.fn !== undefined ? { fn: oneOf(e.fn, FNS, 'list') } : {}) })),
+    sort: list(x.sort, (e) => ({ column: Math.max(0, Math.trunc(finite(e.column, 0))), ...(e.desc === true ? { desc: true } : {}), mode: oneOf(e.mode, ['natural', 'alpha', 'number'], 'natural') })),
+    grouped: x.grouped === true,
+    fontScale: finite(x.fontScale, 100),
+    lineSpacing: finite(x.lineSpacing, 0),
+    columnSpacing: finite(x.columnSpacing, 50),
+  };
 }
 
 // ── Objetos ─────────────────────────────────────────────────────────────
